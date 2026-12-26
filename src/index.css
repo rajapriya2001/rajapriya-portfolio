@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #050508;
+    color: #f4f4f6;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #050508;
+  }
+
+  /* Accessible keyboard focus indicators matching the neon violet-blue theme */
+  :focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.9);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #03030c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #818cf8, #a855f7);
+  }
+}
+
+@layer utilities {
+  .text-gradient-hero {
+    background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 35%, #a855f7 68%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-role {
+    background: linear-gradient(180deg, #818cf8 0%, #6366f1 42%, #312e81 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-section {
+    background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 52%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(16, 16, 38, 0.72) 0%,
+      rgba(7, 7, 20, 0.84) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+  }
+
+  .glass-panel-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: rgba(139, 92, 246, 0.55);
+    box-shadow: 0 0 38px rgba(139, 92, 246, 0.22), 0 0 14px rgba(59, 130, 246, 0.16);
+  }
+
+  .featured-sih-border {
+    background: linear-gradient(
+      125deg,
+      rgba(168, 85, 247, 0.75) 0%,
+      rgba(99, 102, 241, 0.35) 35%,
+      rgba(56, 189, 248, 0.7) 68%,
+      rgba(139, 92, 246, 0.65) 100%
+    );
+    background-size: 220% 220%;
+    animation: sihShimmer 7s ease-in-out infinite;
+  }
+
+  .hero-aura-drift {
+    animation: auraDrift 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes auraDrift {
+    0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+    100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+  }
+
+  @keyframes sihShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .portrait-fade-mask {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 66%,
+      rgba(0, 0, 0, 0.85) 78%,
+      rgba(0, 0, 0, 0.25) 92%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 66%,
+      rgba(0, 0, 0, 0.85) 78%,
+      rgba(0, 0, 0, 0.25) 92%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .btn-primary-glow {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #3b82f6 100%);
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: box-shadow 0.3s ease, transform 0.25s ease, filter 0.25s ease;
+  }
+
+  .btn-primary-glow:hover {
+    box-shadow: 0 0 38px rgba(139, 92, 246, 0.65), 0 0 16px rgba(59, 130, 246, 0.45);
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary-glow {
+    background: rgba(12, 12, 30, 0.68);
+    border: 1px solid rgba(139, 92, 246, 0.38);
+    backdrop-filter: blur(12px);
+    transition: all 0.28s ease;
+  }
+
+  .btn-secondary-glow:hover {
+    border-color: rgba(96, 165, 250, 0.72);
+    background: rgba(30, 27, 75, 0.55);
+    box-shadow: 0 0 26px rgba(96, 165, 250, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-sih-border,
+  .hero-aura-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
